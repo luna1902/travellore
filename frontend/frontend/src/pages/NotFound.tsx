@@ -59,11 +59,11 @@ const NotFound = () => {
             <img
               src={notFound}
               alt="404"
-              className="h-[630px] w-[420px]  object-cover"
+              className="h-[630px] w-105  object-cover"
             />
 
 
-            <div className="absolute inset-0  bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+            <div className="absolute inset-0  bg-linear-to-t from-black/70 via-transparent to-transparent" />
 
           
             <div className="absolute bottom-10 left-10">

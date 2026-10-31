@@ -1,4 +1,7 @@
 package com.example.fp.repository;
 
-public interface WishlistRepository {
+import com.example.fp.entity.Wishlist;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface WishlistRepository extends JpaRepository<Wishlist, Long> {
 }
