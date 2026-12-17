@@ -1,0 +1,358 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3735 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+/F1 13 Tf
+(Travellore Backend Audit) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(Read-only architecture and security review) Tj
+T*
+/F1 9 Tf
+(Project: Spring Boot 3.5.15, Java 21, PostgreSQL) Tj
+T*
+/F1 9 Tf
+(Scope: Maven dependencies, backend structure, config, entities, DTOs, mapper,) Tj
+T*
+/F1 9 Tf
+(repositories, services, controllers, security, and existing tests.) Tj
+T*
+/F1 9 Tf
+(No files were modified. No tests were run. Secret values are excluded.) Tj
+T*
+/F1 11 Tf
+(A. Existing architecture) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(Single Spring Boot application with a conventional layered structure:) Tj
+T*
+/F1 9 Tf
+(HTTP controllers -> service interfaces -> service implementations -> Spring Data) Tj
+T*
+/F1 9 Tf
+(repositories -> PostgreSQL.) Tj
+T*
+/F1 9 Tf
+(DTOs form the API boundary. ModelMapper is configured as a Spring bean. Trip mapping) Tj
+T*
+/F1 9 Tf
+(is manual; destination mapping uses ModelMapper.) Tj
+T*
+/F1 9 Tf
+(Frontend exists separately under frontend/frontend and is React/Vite. This report) Tj
+T*
+/F1 9 Tf
+(focuses on the backend.) Tj
+T*
+/F1 9 Tf
+(Configuration is in src/main/resources/application.properties. No application.yml was) Tj
+T*
+/F1 9 Tf
+(found.) Tj
+T*
+/F1 11 Tf
+(B. Features already implemented) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(Destinations: create, update, delete, get by ID, and list endpoints under) Tj
+T*
+/F1 9 Tf
+(/api/destination. Backed by DestinationServiceImpl and DestinationRepository.) Tj
+T*
+/F1 9 Tf
+(Trips: create, update, delete, get by ID, list all, and list by user under /api/trips.) Tj
+T*
+/F1 9 Tf
+(Service associates each trip with a user and destination.) Tj
+T*
+/F1 9 Tf
+(Authentication: registration and login endpoints exist. Registration BCrypt-encodes) Tj
+T*
+/F1 9 Tf
+(passwords. Login lookup exists, but password matching arguments are reversed, and no) Tj
+T*
+/F1 9 Tf
+(JWT is issued.) Tj
+T*
+/F1 9 Tf
+(Booking, review, tour guide, wishlist: class and interface stubs exist, but complete) Tj
+T*
+/F1 9 Tf
+(API/service implementations are absent.) Tj
+T*
+/F1 11 Tf
+(C. Missing backend modules) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(No JWT issuance, verification filter, authenticated principal, token lifecycle, or) Tj
+T*
+/F1 9 Tf
+(role enforcement.) Tj
+T*
+/F1 9 Tf
+(Booking, review, tour guide, and wishlist features are incomplete.) Tj
+T*
+/F1 9 Tf
+(No centralized API exception format or visible request validation.) Tj
+T*
+/F1 9 Tf
+(Actuator dependency exists, but no management endpoint exposure/security policy was) Tj
+T*
+/F1 9 Tf
+(found.) Tj
+T*
+/F1 11 Tf
+(D. Database design) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(No schema.sql was found; findings derive from JPA annotations only.) Tj
+T*
+/F1 9 Tf
+(User, Destination, and Trip are JPA entities. Trip has many-to-one links to User) Tj
+T*
+/F1 9 Tf
+(\(user_id\) and Destination \(destination_id\). User email is unique.) Tj
+T*
+/F1 9 Tf
+(Bookings, Review, TourGuide, and Wishlist are not annotated as entities. Yet Booking,) Tj
+T*
+/F1 9 Tf
+(TourGuide, and Wishlist repositories extend JpaRepository. This is likely to fail) Tj
+T*
+/F1 9 Tf
+(Spring context startup because repository entity types are unmanaged.) Tj
+T*
+/F1 9 Tf
+(ReviewRepository is an empty interface. ID-like fields in non-entity classes do not) Tj
+T*
+/F1 9 Tf
+(create foreign keys.) Tj
+T*
+/F1 9 Tf
+(ddl-auto=update delegates schema changes to Hibernate. Prefer versioned migrations and) Tj
+T*
+/F1 9 Tf
+(validate schema constraints, indexes, nullability, and delete behavior.) Tj
+T*
+/F1 9 Tf
+(SQL display is enabled. Avoid noisy SQL output in production.) Tj
+T*
+/F1 9 Tf
+(Use LocalDate for travel dates; review numeric types for money/rating and use strings) Tj
+T*
+/F1 9 Tf
+(for phone numbers.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3611 >>
+stream
+BT
+/F1 10 Tf
+54 738 Td
+14 TL
+/F1 11 Tf
+(E. Security issues) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(JWT is not implemented: JwtUtil is empty; no JWT dependency or bearer-token filter is) Tj
+T*
+/F1 9 Tf
+(present.) Tj
+T*
+/F1 9 Tf
+(Security permits all /api/trips/**, exposing trip reads and writes. Destination access) Tj
+T*
+/F1 9 Tf
+(rule lacks a leading slash and is intended to permit all destination routes; verify) Tj
+T*
+/F1 9 Tf
+(matchers and restrict writes.) Tj
+T*
+/F1 9 Tf
+(PasswordEncoder.matches arguments are reversed. Correct order is raw submitted) Tj
+T*
+/F1 9 Tf
+(password, then stored encoded password.) Tj
+T*
+/F1 9 Tf
+(Login distinguishes invalid email from invalid password, enabling account enumeration.) Tj
+T*
+/F1 9 Tf
+(Registration accepts a client-supplied role; assign default role server-side.) Tj
+T*
+/F1 9 Tf
+(AuthController discards LoginResponse.token and returns only a message. Service) Tj
+T*
+/F1 9 Tf
+(currently uses a success message as token text.) Tj
+T*
+/F1 9 Tf
+(CSRF is disabled, but stateless bearer authentication is not configured. Choose token) Tj
+T*
+/F1 9 Tf
+(transport; retain CSRF if browser cookies/sessions are used.) Tj
+T*
+/F1 9 Tf
+(Add input validation and rate limiting for login/register. Keep signing keys outside) Tj
+T*
+/F1 9 Tf
+(source control when JWT is implemented.) Tj
+T*
+/F1 11 Tf
+(F. Code quality and architecture) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(Likely startup issue: JPA repositories reference non-entity classes. Existing context) Tj
+T*
+/F1 9 Tf
+(test may expose this; it was not run.) Tj
+T*
+/F1 9 Tf
+(Use typed error responses and map missing records to 404 rather than generic) Tj
+T*
+/F1 9 Tf
+(RuntimeException.) Tj
+T*
+/F1 9 Tf
+(Use meaningful HTTP statuses \(201 for create, appropriate 204 for delete\).) Tj
+T*
+/F1 9 Tf
+(Add @Valid and constraints to request DTOs.) Tj
+T*
+/F1 9 Tf
+(Remove unused imports/dependencies; TripController injects an unused repository;) Tj
+T*
+/F1 9 Tf
+(TripServiceImpl injects an unused ModelMapper.) Tj
+T*
+/F1 9 Tf
+(Standardize mapping strategy and package naming \(for example service.impl\).) Tj
+T*
+/F1 9 Tf
+(Lombok @Data on User generates toString over password; exclude sensitive fields or use) Tj
+T*
+/F1 9 Tf
+(targeted annotations.) Tj
+T*
+/F1 9 Tf
+(Separate development and production configuration; externalize database credentials) Tj
+T*
+/F1 9 Tf
+(and disable schema auto-update in production.) Tj
+T*
+/F1 11 Tf
+(G. Recommended sequence) Tj
+/F1 9 Tf
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(1. Stabilize JPA startup: map entity types correctly or defer invalid repositories.) Tj
+T*
+/F1 9 Tf
+(2. Define schema and migrations, constraints, indexes, and relationship behavior.) Tj
+T*
+/F1 9 Tf
+(3. Fix and validate registration/login; add input validation and server-assigned) Tj
+T*
+/F1 9 Tf
+(roles.) Tj
+T*
+/F1 9 Tf
+(4. Implement JWT issuance/verification, stateless security, and authorization rules.) Tj
+T*
+/F1 9 Tf
+(5. Protect writes and enforce data ownership for trips and other user data.) Tj
+T*
+/F1 9 Tf
+(6. Complete booking, review, tour guide, and wishlist modules.) Tj
+T*
+/F1 9 Tf
+(7. Add consistent error handling, HTTP statuses, and pagination.) Tj
+T*
+/F1 9 Tf
+(8. Add repository, service, integration, validation, authentication, and authorization) Tj
+T*
+/F1 9 Tf
+(tests. Existing test only checks Spring context loading.) Tj
+T*
+/F1 9 Tf
+() Tj
+T*
+/F1 9 Tf
+(Audit limitations: configuration values such as credentials are omitted. Runtime) Tj
+T*
+/F1 9 Tf
+(behavior, deployment TLS/secrets, and tests were not verified. Recommendations are) Tj
+T*
+/F1 9 Tf
+(distinct from confirmed implementations.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000253 00000 n 
+0000004040 00000 n 
+0000004166 00000 n 
+0000007829 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+7926
+%%EOF
